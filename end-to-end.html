@@ -499,17 +499,16 @@ body.playing .track .tick.now i{animation:tickpulse 1.4s ease-in-out infinite}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* circle stage */
-.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene chat&quot; &quot;nums nums log&quot;;gap:16px;align-items:stretch}
+.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene log&quot; &quot;pbp scene chat&quot; &quot;nums nums chat&quot;;gap:16px;align-items:stretch}
 .side2{display:contents}
 .stagewrap&gt;.below{grid-area:pbp;min-width:0}.circlecol{grid-area:scene;min-width:0;display:flex;flex-direction:column;gap:10px}.stagewrap .chat{grid-area:chat;min-width:0}.stagewrap .log{grid-area:log;min-width:0}.stagewrap&gt;.nums{grid-area:nums;min-width:0}
-body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene chat&quot; &quot;nums log&quot;}
+body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene log&quot; &quot;scene chat&quot; &quot;nums chat&quot;}
 .sceneholder{min-width:0}
 .stagewrap .chat,.stagewrap .log{display:flex;flex-direction:column;min-height:0}
 .stagewrap .chat ol,.stagewrap .log ol{flex:1;min-height:0;overflow:auto}
 /* desktop: the scene sets the top row height; the step card, chat and log scroll inside their own windows; the page scrolls down */
 @media (min-width:1180px){
-  .stagewrap{grid-template-rows:auto auto}
-  .stagewrap .log{min-height:320px}
+  .stagewrap{grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}  /* the scene spans rows 1 and 2, so the log (row 1) is half its height and the chat runs from row 2 to the bottom of the numbers */
   .stagewrap&gt;.below,.stagewrap .chat,.stagewrap .log{contain:size;overflow:hidden;max-height:none;margin:0}
   .stagewrap&gt;.below{overflow:auto}
   .stagewrap .chat ol{max-height:none}
@@ -608,9 +607,9 @@ body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template
 .lg{display:inline-block;width:24px;height:0;border-top:3px solid var(--accent)}
 .lg.hand{border-top:3px dashed var(--adam)}
 .lg.spoke{border-top:2px dashed var(--muted)}
-@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp chat&quot; &quot;nums log&quot;}
-  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;chat log&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
-@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;chat&quot; &quot;log&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
+@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp log&quot; &quot;nums chat&quot;}
+  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;log chat&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
+@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;log&quot; &quot;chat&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
 @media (max-width:700px){
   .ringstage{margin:8px auto 28px}
   .node{width:72px;transform:translate(-50%,-22px)}
@@ -879,13 +878,13 @@ body.nochat .chat ol{display:none}
       &lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;side2&quot;&gt;
-      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
-        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
-        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
-      &lt;/section&gt;
       &lt;section class=&quot;card log&quot;&gt;
         &lt;div class=&quot;loghd&quot;&gt;&lt;h2&gt;Activity log&lt;/h2&gt;&lt;button class=&quot;fbtn&quot; data-open=&quot;files&quot; aria-label=&quot;Files so far&quot;&gt;Files&lt;b id=&quot;fcount&quot;&gt;0&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;
         &lt;ol id=&quot;log&quot;&gt;&lt;/ol&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
+        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
+        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
       &lt;/section&gt;
     &lt;/div&gt;
     &lt;section class=&quot;card nums&quot; aria-label=&quot;The run in numbers&quot;&gt;
@@ -1123,7 +1122,7 @@ function render(i,animate){
     if(x.gate)lh+=`&lt;li class=&quot;gateRow&quot; style=&quot;--c:var(--adam)&quot;&gt;&lt;span class=&quot;t&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;&lt;/span&gt;&lt;span class=&quot;x&quot;&gt;${gateText(x.gate,false)}&lt;/span&gt;&lt;/li&gt;`;
   });
   $(&#x27;log&#x27;).innerHTML=lh;
-  const lg=$(&#x27;log&#x27;).parentElement;lg.scrollTop=lg.scrollHeight;
+  toEnd($(&#x27;log&#x27;));
   afterRender(i,animate);
 }
 /* the run in numbers, as at each step (run time per agent from the session logs) */
@@ -1476,14 +1475,14 @@ function chatRender(i,animate){
   const live=animate&amp;&amp;playing&amp;&amp;!reduce&amp;&amp;cur.length&gt;0;
   if(!live)h+=cur.map(chatLi).join(&#x27;&#x27;);
   list.innerHTML=h||&#x27;&lt;li class=&quot;cempty&quot;&gt;No messages yet. The agents, the stakeholder and Human talk here as the run plays.&lt;/li&gt;&#x27;;
-  list.scrollTop=list.scrollHeight;
+  toEnd(list);
   if(!live)return;
   const gap=dwell(i)*.84/cur.length;
   cur.forEach((m,k)=&gt;{const t0=250/speed+k*gap,ty=Math.min(650/speed,gap*.3);
     later(()=&gt;{const li=document.createElement(&#x27;li&#x27;);li.className=&#x27;typing&#x27;;li.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);li.style.setProperty(&#x27;--c&#x27;,colv(m.from));
       li.innerHTML=`${avatar(m.from)}&lt;div&gt;&lt;div class=&quot;cmeta&quot;&gt;&lt;b&gt;${esc(WHOS[m.from]||m.from)}&lt;/b&gt; is typing&lt;/div&gt;&lt;div class=&quot;ctext&quot;&gt;&lt;span class=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
-      list.appendChild(li);list.scrollTop=list.scrollHeight;},t0,&#x27;chat&#x27;);
-    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));list.scrollTop=list.scrollHeight;speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
+      list.appendChild(li);toEnd(list);},t0,&#x27;chat&#x27;);
+    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));toEnd(list);speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
 }
 function flushChat(){if(!Q.some(j=&gt;j.tag===&#x27;chat&#x27;))return;cancel(&#x27;chat&#x27;);if(idx&gt;=0)chatRender(idx,false);}
 const seatOf=w=&gt;w===&#x27;human&#x27;||w===&#x27;stakeholder&#x27;?&#x27;adam&#x27;:w;
@@ -1497,6 +1496,8 @@ $(&#x27;chattog&#x27;).onclick=()=&gt;chatVis(document.body.classList.contains(&
 chatVis((()=&gt;{try{return localStorage.getItem(&#x27;sim-chat&#x27;)!==&#x27;0&#x27;}catch(e){return true}})());
 
 /* ================= filing: each output pops out and is filed where it can be opened ================= */
+/* keep a window scrolled to its latest line while the run plays */
+function toEnd(el){if(!el)return;el.scrollTop=el.scrollHeight;requestAnimationFrame(()=&gt;{el.scrollTop=el.scrollHeight;});}
 function fileFly(i){
   clearPops();const e=E[i];let box,from,to,landed=()=&gt;{};
   if(VIEW===&#x27;office&#x27;){const c=CHARS[e.a===&#x27;adam&#x27;?&#x27;human&#x27;:e.a];box=WL;from=[c.sx??WW/2,(c.sy??WH/2)-6];to=iso(CAB[0]+.4,CAB[1]+.6,CAB[4]+6);
@@ -2493,17 +2494,16 @@ body.playing .track .tick.now i{animation:tickpulse 1.4s ease-in-out infinite}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* circle stage */
-.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene chat&quot; &quot;nums nums log&quot;;gap:16px;align-items:stretch}
+.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene log&quot; &quot;pbp scene chat&quot; &quot;nums nums chat&quot;;gap:16px;align-items:stretch}
 .side2{display:contents}
 .stagewrap&gt;.below{grid-area:pbp;min-width:0}.circlecol{grid-area:scene;min-width:0;display:flex;flex-direction:column;gap:10px}.stagewrap .chat{grid-area:chat;min-width:0}.stagewrap .log{grid-area:log;min-width:0}.stagewrap&gt;.nums{grid-area:nums;min-width:0}
-body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene chat&quot; &quot;nums log&quot;}
+body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene log&quot; &quot;scene chat&quot; &quot;nums chat&quot;}
 .sceneholder{min-width:0}
 .stagewrap .chat,.stagewrap .log{display:flex;flex-direction:column;min-height:0}
 .stagewrap .chat ol,.stagewrap .log ol{flex:1;min-height:0;overflow:auto}
 /* desktop: the scene sets the top row height; the step card, chat and log scroll inside their own windows; the page scrolls down */
 @media (min-width:1180px){
-  .stagewrap{grid-template-rows:auto auto}
-  .stagewrap .log{min-height:320px}
+  .stagewrap{grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}  /* the scene spans rows 1 and 2, so the log (row 1) is half its height and the chat runs from row 2 to the bottom of the numbers */
   .stagewrap&gt;.below,.stagewrap .chat,.stagewrap .log{contain:size;overflow:hidden;max-height:none;margin:0}
   .stagewrap&gt;.below{overflow:auto}
   .stagewrap .chat ol{max-height:none}
@@ -2602,9 +2602,9 @@ body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template
 .lg{display:inline-block;width:24px;height:0;border-top:3px solid var(--accent)}
 .lg.hand{border-top:3px dashed var(--adam)}
 .lg.spoke{border-top:2px dashed var(--muted)}
-@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp chat&quot; &quot;nums log&quot;}
-  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;chat log&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
-@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;chat&quot; &quot;log&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
+@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp log&quot; &quot;nums chat&quot;}
+  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;log chat&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
+@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;log&quot; &quot;chat&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
 @media (max-width:700px){
   .ringstage{margin:8px auto 28px}
   .node{width:72px;transform:translate(-50%,-22px)}
@@ -2881,13 +2881,13 @@ body.nochat .chat ol{display:none}
       &lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;side2&quot;&gt;
-      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
-        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
-        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
-      &lt;/section&gt;
       &lt;section class=&quot;card log&quot;&gt;
         &lt;div class=&quot;loghd&quot;&gt;&lt;h2&gt;Activity log&lt;/h2&gt;&lt;button class=&quot;fbtn&quot; data-open=&quot;files&quot; aria-label=&quot;Files so far&quot;&gt;Files&lt;b id=&quot;fcount&quot;&gt;0&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;
         &lt;ol id=&quot;log&quot;&gt;&lt;/ol&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
+        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
+        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
       &lt;/section&gt;
     &lt;/div&gt;
     &lt;section class=&quot;card nums&quot; aria-label=&quot;The run in numbers&quot;&gt;
@@ -3126,7 +3126,7 @@ function render(i,animate){
     if(x.gate)lh+=`&lt;li class=&quot;gateRow&quot; style=&quot;--c:var(--adam)&quot;&gt;&lt;span class=&quot;t&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;&lt;/span&gt;&lt;span class=&quot;x&quot;&gt;${gateText(x.gate,false)}&lt;/span&gt;&lt;/li&gt;`;
   });
   $(&#x27;log&#x27;).innerHTML=lh;
-  const lg=$(&#x27;log&#x27;).parentElement;lg.scrollTop=lg.scrollHeight;
+  toEnd($(&#x27;log&#x27;));
   afterRender(i,animate);
 }
 /* the run in numbers, as at each step (run time per agent from the session logs) */
@@ -3479,14 +3479,14 @@ function chatRender(i,animate){
   const live=animate&amp;&amp;playing&amp;&amp;!reduce&amp;&amp;cur.length&gt;0;
   if(!live)h+=cur.map(chatLi).join(&#x27;&#x27;);
   list.innerHTML=h||&#x27;&lt;li class=&quot;cempty&quot;&gt;No messages yet. The agents, the stakeholder and Human talk here as the run plays.&lt;/li&gt;&#x27;;
-  list.scrollTop=list.scrollHeight;
+  toEnd(list);
   if(!live)return;
   const gap=dwell(i)*.84/cur.length;
   cur.forEach((m,k)=&gt;{const t0=250/speed+k*gap,ty=Math.min(650/speed,gap*.3);
     later(()=&gt;{const li=document.createElement(&#x27;li&#x27;);li.className=&#x27;typing&#x27;;li.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);li.style.setProperty(&#x27;--c&#x27;,colv(m.from));
       li.innerHTML=`${avatar(m.from)}&lt;div&gt;&lt;div class=&quot;cmeta&quot;&gt;&lt;b&gt;${esc(WHOS[m.from]||m.from)}&lt;/b&gt; is typing&lt;/div&gt;&lt;div class=&quot;ctext&quot;&gt;&lt;span class=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
-      list.appendChild(li);list.scrollTop=list.scrollHeight;},t0,&#x27;chat&#x27;);
-    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));list.scrollTop=list.scrollHeight;speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
+      list.appendChild(li);toEnd(list);},t0,&#x27;chat&#x27;);
+    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));toEnd(list);speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
 }
 function flushChat(){if(!Q.some(j=&gt;j.tag===&#x27;chat&#x27;))return;cancel(&#x27;chat&#x27;);if(idx&gt;=0)chatRender(idx,false);}
 const seatOf=w=&gt;w===&#x27;human&#x27;||w===&#x27;stakeholder&#x27;?&#x27;adam&#x27;:w;
@@ -3500,6 +3500,8 @@ $(&#x27;chattog&#x27;).onclick=()=&gt;chatVis(document.body.classList.contains(&
 chatVis((()=&gt;{try{return localStorage.getItem(&#x27;sim-chat&#x27;)!==&#x27;0&#x27;}catch(e){return true}})());
 
 /* ================= filing: each output pops out and is filed where it can be opened ================= */
+/* keep a window scrolled to its latest line while the run plays */
+function toEnd(el){if(!el)return;el.scrollTop=el.scrollHeight;requestAnimationFrame(()=&gt;{el.scrollTop=el.scrollHeight;});}
 function fileFly(i){
   clearPops();const e=E[i];let box,from,to,landed=()=&gt;{};
   if(VIEW===&#x27;office&#x27;){const c=CHARS[e.a===&#x27;adam&#x27;?&#x27;human&#x27;:e.a];box=WL;from=[c.sx??WW/2,(c.sy??WH/2)-6];to=iso(CAB[0]+.4,CAB[1]+.6,CAB[4]+6);
@@ -3718,17 +3720,16 @@ body.playing .track .tick.now i{animation:tickpulse 1.4s ease-in-out infinite}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* circle stage */
-.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene chat&quot; &quot;nums nums log&quot;;gap:16px;align-items:stretch}
+.stagewrap{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;grid-template-areas:&quot;pbp scene log&quot; &quot;pbp scene chat&quot; &quot;nums nums chat&quot;;gap:16px;align-items:stretch}
 .side2{display:contents}
 .stagewrap&gt;.below{grid-area:pbp;min-width:0}.circlecol{grid-area:scene;min-width:0;display:flex;flex-direction:column;gap:10px}.stagewrap .chat{grid-area:chat;min-width:0}.stagewrap .log{grid-area:log;min-width:0}.stagewrap&gt;.nums{grid-area:nums;min-width:0}
-body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene chat&quot; &quot;nums log&quot;}
+body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:&quot;scene log&quot; &quot;scene chat&quot; &quot;nums chat&quot;}
 .sceneholder{min-width:0}
 .stagewrap .chat,.stagewrap .log{display:flex;flex-direction:column;min-height:0}
 .stagewrap .chat ol,.stagewrap .log ol{flex:1;min-height:0;overflow:auto}
 /* desktop: the scene sets the top row height; the step card, chat and log scroll inside their own windows; the page scrolls down */
 @media (min-width:1180px){
-  .stagewrap{grid-template-rows:auto auto}
-  .stagewrap .log{min-height:320px}
+  .stagewrap{grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}  /* the scene spans rows 1 and 2, so the log (row 1) is half its height and the chat runs from row 2 to the bottom of the numbers */
   .stagewrap&gt;.below,.stagewrap .chat,.stagewrap .log{contain:size;overflow:hidden;max-height:none;margin:0}
   .stagewrap&gt;.below{overflow:auto}
   .stagewrap .chat ol{max-height:none}
@@ -3827,9 +3828,9 @@ body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template
 .lg{display:inline-block;width:24px;height:0;border-top:3px solid var(--accent)}
 .lg.hand{border-top:3px dashed var(--adam)}
 .lg.spoke{border-top:2px dashed var(--muted)}
-@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp chat&quot; &quot;nums log&quot;}
-  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;chat log&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
-@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;chat&quot; &quot;log&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
+@media (max-width:1179px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:&quot;scene scene&quot; &quot;pbp log&quot; &quot;nums chat&quot;}
+  body.v-circle .stagewrap{grid-template-areas:&quot;scene scene&quot; &quot;log chat&quot; &quot;nums nums&quot;}.stagewrap .log{max-height:520px}}
+@media (max-width:700px){.stagewrap,body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;scene&quot; &quot;pbp&quot; &quot;log&quot; &quot;chat&quot; &quot;nums&quot;}.stagewrap .log{max-height:320px}}
 @media (max-width:700px){
   .ringstage{margin:8px auto 28px}
   .node{width:72px;transform:translate(-50%,-22px)}
@@ -4098,13 +4099,13 @@ body.nochat .chat ol{display:none}
       &lt;div class=&quot;legend&quot; id=&quot;legend&quot;&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;side2&quot;&gt;
-      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
-        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
-        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
-      &lt;/section&gt;
       &lt;section class=&quot;card log&quot;&gt;
         &lt;div class=&quot;loghd&quot;&gt;&lt;h2&gt;Activity log&lt;/h2&gt;&lt;button class=&quot;fbtn&quot; data-open=&quot;files&quot; aria-label=&quot;Files so far&quot;&gt;Files&lt;b id=&quot;fcount&quot;&gt;0&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;
         &lt;ol id=&quot;log&quot;&gt;&lt;/ol&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;card chat&quot; aria-label=&quot;Conversations&quot;&gt;
+        &lt;div class=&quot;chathd&quot;&gt;&lt;h2 id=&quot;chathd&quot;&gt;Conversations&lt;/h2&gt;&lt;button id=&quot;chattog&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;chat&quot;&gt;Hide chat&lt;/button&gt;&lt;/div&gt;
+        &lt;ol id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;&gt;&lt;/ol&gt;
       &lt;/section&gt;
     &lt;/div&gt;
     &lt;section class=&quot;card nums&quot; aria-label=&quot;The run in numbers&quot;&gt;
@@ -4339,7 +4340,7 @@ function render(i,animate){
     if(x.gate)lh+=`&lt;li class=&quot;gateRow&quot; style=&quot;--c:var(--adam)&quot;&gt;&lt;span class=&quot;t&quot;&gt;&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;&lt;/span&gt;&lt;span class=&quot;x&quot;&gt;${gateText(x.gate,false)}&lt;/span&gt;&lt;/li&gt;`;
   });
   $(&#x27;log&#x27;).innerHTML=lh;
-  const lg=$(&#x27;log&#x27;).parentElement;lg.scrollTop=lg.scrollHeight;
+  toEnd($(&#x27;log&#x27;));
   afterRender(i,animate);
 }
 /* the run in numbers, as at each step (run time per agent from the session logs) */
@@ -4692,14 +4693,14 @@ function chatRender(i,animate){
   const live=animate&amp;&amp;playing&amp;&amp;!reduce&amp;&amp;cur.length&gt;0;
   if(!live)h+=cur.map(chatLi).join(&#x27;&#x27;);
   list.innerHTML=h||&#x27;&lt;li class=&quot;cempty&quot;&gt;No messages yet. The agents, the stakeholder and Human talk here as the run plays.&lt;/li&gt;&#x27;;
-  list.scrollTop=list.scrollHeight;
+  toEnd(list);
   if(!live)return;
   const gap=dwell(i)*.84/cur.length;
   cur.forEach((m,k)=&gt;{const t0=250/speed+k*gap,ty=Math.min(650/speed,gap*.3);
     later(()=&gt;{const li=document.createElement(&#x27;li&#x27;);li.className=&#x27;typing&#x27;;li.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);li.style.setProperty(&#x27;--c&#x27;,colv(m.from));
       li.innerHTML=`${avatar(m.from)}&lt;div&gt;&lt;div class=&quot;cmeta&quot;&gt;&lt;b&gt;${esc(WHOS[m.from]||m.from)}&lt;/b&gt; is typing&lt;/div&gt;&lt;div class=&quot;ctext&quot;&gt;&lt;span class=&quot;dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;b&gt;&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
-      list.appendChild(li);list.scrollTop=list.scrollHeight;},t0,&#x27;chat&#x27;);
-    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));list.scrollTop=list.scrollHeight;speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
+      list.appendChild(li);toEnd(list);},t0,&#x27;chat&#x27;);
+    later(()=&gt;{list.querySelector(&#x27;li.typing&#x27;)?.remove();list.insertAdjacentHTML(&#x27;beforeend&#x27;,chatLi(m));toEnd(list);speak(m,Math.max(1500,gap*.92));},t0+ty,&#x27;chat&#x27;);});
 }
 function flushChat(){if(!Q.some(j=&gt;j.tag===&#x27;chat&#x27;))return;cancel(&#x27;chat&#x27;);if(idx&gt;=0)chatRender(idx,false);}
 const seatOf=w=&gt;w===&#x27;human&#x27;||w===&#x27;stakeholder&#x27;?&#x27;adam&#x27;:w;
@@ -4713,6 +4714,8 @@ $(&#x27;chattog&#x27;).onclick=()=&gt;chatVis(document.body.classList.contains(&
 chatVis((()=&gt;{try{return localStorage.getItem(&#x27;sim-chat&#x27;)!==&#x27;0&#x27;}catch(e){return true}})());
 
 /* ================= filing: each output pops out and is filed where it can be opened ================= */
+/* keep a window scrolled to its latest line while the run plays */
+function toEnd(el){if(!el)return;el.scrollTop=el.scrollHeight;requestAnimationFrame(()=&gt;{el.scrollTop=el.scrollHeight;});}
 function fileFly(i){
   clearPops();const e=E[i];let box,from,to,landed=()=&gt;{};
   if(VIEW===&#x27;office&#x27;){const c=CHARS[e.a===&#x27;adam&#x27;?&#x27;human&#x27;:e.a];box=WL;from=[c.sx??WW/2,(c.sy??WH/2)-6];to=iso(CAB[0]+.4,CAB[1]+.6,CAB[4]+6);
