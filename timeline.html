@@ -108,14 +108,15 @@ body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template
 .sceneholder{min-width:0}
 .stagewrap .chat,.stagewrap .log{display:flex;flex-direction:column;min-height:0}
 .stagewrap .chat ol,.stagewrap .log ol{flex:1;min-height:0;overflow:auto}
-/* desktop: the whole page fits the window; the step card, chat and log scroll inside their own windows */
+/* desktop: the scene sets the top row height; the step card, chat and log scroll inside their own windows; the page scrolls down */
 @media (min-width:1180px){
-  .stagewrap{height:max(560px,calc(100dvh - var(--sw-top,320px) - 16px));grid-template-rows:minmax(0,1fr) auto}
+  .stagewrap{grid-template-rows:auto auto}
+  .stagewrap .log{min-height:320px}
   .stagewrap>.below,.stagewrap .chat,.stagewrap .log{contain:size;overflow:hidden;max-height:none;margin:0}
   .stagewrap>.below{overflow:auto}
   .stagewrap .chat ol{max-height:none}
-  .sceneholder{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
-  .sceneholder .worldbox{width:min(100cqw,calc(100cqh * 420 / 270));margin:0;flex:0 0 auto}
+  .sceneholder{flex:1;display:flex;align-items:center;justify-content:center}
+  .sceneholder .worldbox{width:100%;margin:0;flex:0 0 auto}
   .sceneholder .ringbox{margin:0 auto;flex:0 0 auto}
   .circlecol .legend{margin:0;font-size:12px;gap:2px 14px}
   .stagewrap>.nums{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr);column-gap:24px;align-items:start}
@@ -124,11 +125,6 @@ body.v-circle .stagewrap{grid-template-columns:minmax(0,1fr) 340px;grid-template
   .stagewrap>.nums>h3,.stagewrap>.nums>.rtkey,.stagewrap>.nums>#rtbars{grid-column:2}
   .stagewrap>.nums>h3{margin-top:0}
   .stagewrap>.nums>p{grid-column:3;grid-row:2/span 4;margin:0!important}
-  /* compact header so the scene gets the height */
-  .wrap{padding-top:16px;padding-bottom:16px}
-  h1{font-size:24px;margin-bottom:2px}
-  .sub{font-size:14px;line-height:1.45;margin-bottom:8px;max-width:none}
-  .bar{margin-bottom:6px}
 }
 .ringstage{position:relative;width:100%;max-width:800px;aspect-ratio:1;margin:-16px auto 36px}
 .ringbox{position:relative;margin:0 auto}
@@ -812,7 +808,7 @@ fitPage();
 function fitScene(){
   const box=$('ringbox'),sc=$('scene');
   if(small.matches){box.style.width=box.style.height='';sc.style.transform='';return;}
-  const hold=box.parentElement,w=hold.clientWidth,h=wide.matches?hold.clientHeight:1e9;
+  const hold=box.parentElement,w=hold.clientWidth,h=1e9;
   const k=Math.min(1,w/800,h/820);
   box.style.width=800*k+'px';box.style.height=820*k+'px';sc.style.transform=`scale(${k})`;
 }
