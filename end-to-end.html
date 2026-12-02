@@ -783,6 +783,12 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
 .wlabel{transform:translate(-50%,-50%);font-size:10.5px;color:var(--text);background:color-mix(in srgb,var(--card) 80%,transparent);padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .wbtn{pointer-events:auto;transform:translate(-50%,-100%);min-height:44px;min-width:44px;padding:0 10px;font-size:12.5px;font-weight:700;border-radius:10px;background:var(--card);border:1.5px solid var(--accent);box-shadow:var(--shadow);white-space:nowrap}
 .wbtn b{display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:11px}
+.wstages{left:8px;top:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11px;line-height:1.55;color:var(--muted);z-index:2}
+.wstages div{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.wstages i{font-style:normal;flex:0 0 13px;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;line-height:1}
+.wstages .ok{color:var(--text)}.wstages .ok i{background:var(--good);border-color:var(--good);color:#0c121a}
+.wstages .pop i{animation:tickpop .7s ease-out}
+@keyframes tickpop{0%{transform:scale(.2)}55%{transform:scale(1.6)}100%{transform:scale(1)}}
 .fpop{pointer-events:auto;transform:translate(-50%,-50%);display:inline-flex;gap:5px;align-items:center;background:var(--card);color:var(--text);border:1.5px solid var(--accent);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:var(--shadow);z-index:6;min-height:30px;position:absolute}
 .fpop:hover,.fpop:focus-visible{text-decoration:underline;color:var(--accent)}
 .talk{fill:none;stroke:var(--accent);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55;animation:talkglow 1s ease-in-out infinite}
@@ -794,6 +800,7 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
   .wlabel{font-size:8px}
   .fpop{font-size:10.5px;padding:2px 6px;min-height:24px}
   .wbtn{font-size:11px}
+  .wstages{left:4px;top:4px;padding:3px 6px;font-size:8.5px;line-height:1.45}.wstages i{flex-basis:10px;width:10px;height:10px;font-size:7.5px}
 }
 /* chat window */
 .loghd,.chathd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -1236,11 +1243,12 @@ const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&#x27;&amp;&#
 const avatar=w=&gt;A[w]&amp;&amp;A[w].img?`&lt;img class=&quot;cav&quot; src=&quot;${A[w].img}&quot; alt=&quot;&quot; style=&quot;--c:${colv(w)}&quot;&gt;`:`&lt;span class=&quot;cav&quot; aria-hidden=&quot;true&quot; style=&quot;--c:${colv(w)}&quot;&gt;${w===&#x27;stakeholder&#x27;?esc(SHORT[0]):&#x27;H&#x27;}&lt;/span&gt;`;
 const LEG={
   circle:&#x27;&lt;span&gt;&lt;i class=&quot;lg mv&quot;&gt;&lt;/i&gt;Work moves between agents&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg hand&quot;&gt;&lt;/i&gt;Handover after approval&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg spoke&quot;&gt;&lt;/i&gt;Output being made&lt;/span&gt;&#x27;,
-  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&#x27;,
+  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&lt;span&gt;✓ Stage approved by Human&lt;/span&gt;&#x27;,
 };
 
 /* ---------- files: every output so far, grouped by stage ---------- */
 function stageOf(k){const e=E[k];if(e.a===&#x27;adam&#x27;)return 5;if(e.gate)return Math.min(5,e.gate);if(A[e.a].stage)return A[e.a].stage;return Math.min(5,1+E.slice(0,k).filter(x=&gt;x.gate).length);}
+const STAGE_SHORT={1:&#x27;Business Requirements&#x27;,2:&#x27;KPI Development&#x27;,3:&#x27;Data Visualisation&#x27;,4:&#x27;Dashboard&#x27;,5:&#x27;Review and Handover&#x27;};
 const SNAME={1:&#x27;Stage 1: Business Requirements (Gary)&#x27;,2:&#x27;Stage 2: KPI Development (Kewpie)&#x27;,3:&#x27;Stage 3: Data Visualisation (Viktor)&#x27;,4:&#x27;Stage 4: Dashboard (Jennifer)&#x27;,5:&#x27;Stage 5: Review and handover&#x27;};
 function filesUpTo(i){
   const out=E.slice(0,i+1).map((e,k)=&gt;({k,s:stageOf(k),a:e.a,o:e.o,f:e.f,d:e.d}));
@@ -1310,7 +1318,7 @@ const HSIDE=[5.6,12.7],DOOR=[8.2,13.6],CAB=[0.05,1.1,0.8,2.6,34];
 const SITS=new Set([...Object.values(SEAT),...MEET,LOUNGE[4]]);
 const LOOK={ovy:{h:&#x27;#2b2118&#x27;,s:&#x27;#e0b48f&#x27;},gary:{h:&#x27;#6b4a2b&#x27;,s:&#x27;#f0c9a5&#x27;},kewpie:{h:&#x27;#1b1b22&#x27;,s:&#x27;#d9a47a&#x27;,l:1},viktor:{h:&#x27;#d8c27a&#x27;,s:&#x27;#f2d0b0&#x27;},
   jennifer:{h:&#x27;#a4432a&#x27;,s:&#x27;#f1c7a8&#x27;,l:1},human:{h:&#x27;#3a2a1c&#x27;,s:&#x27;#c98d62&#x27;},stakeholder:{h:&#x27;#8d8d8d&#x27;,s:&#x27;#e7bf9b&#x27;}};
-const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null};});
+const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null,cheer:false};});
 let drawer={n:0,until:0},parcel=null;
 function route(a,b){
   if(Math.abs(a[0]-b[0])&lt;.05||Math.abs(a[1]-b[1])&lt;.05)return [b];
@@ -1339,7 +1347,7 @@ function officeState(i,ph,snap){
   [&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach((a,k)=&gt;{T[a]=a===&#x27;ovy&#x27;?SEAT.ovy:LOUNGE[k];});
   T.human=SEAT.human;T.stakeholder=null;
   const talkers=new Set();(e.chat||[]).forEach(m=&gt;{if(m.from===&#x27;stakeholder&#x27;)talkers.add(m.to);if(m.to===&#x27;stakeholder&#x27;)talkers.add(m.from);});
-  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach(a=&gt;T[a]=SEAT[a]);IC.ovy=&#x27;✓ Done&#x27;;}
+  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;].forEach(a=&gt;T[a]=SEAT[a]);if(E.some(x=&gt;x.a===&#x27;adam&#x27;))T.stakeholder=HSIDE;IC.ovy=&#x27;✓ Done&#x27;;}  /* the end: everyone at their desk, celebrating */
   else if(e.a===&#x27;adam&#x27;){T.stakeholder=MEET[4];T.ovy=MEET[0];T.human=MEET[1];}
   else{T[e.a]=SEAT[e.a];TY[e.a]=1;}
   if(!last&amp;&amp;talkers.size){T.stakeholder=MEET[4];let k=0;talkers.forEach(a=&gt;{if(a in T&amp;&amp;a!==&#x27;stakeholder&#x27;){T[a]=MEET[k++%4];TY[a]=0;}});}
@@ -1348,7 +1356,7 @@ function officeState(i,ph,snap){
   if(!last&amp;&amp;e.hand&amp;&amp;ph&gt;=.45){const [f,t]=e.hand;
     if(t===&#x27;adam&#x27;){T[f]=HSIDE;TY[f]=0;parcel=[f,&#x27;human&#x27;,e.hand[2]];}
     else{T[f]=MEET[2];T[t]=MEET[3];TY[f]=TY[t]=0;parcel=[f,t,e.hand[2]];}}
-  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;});
+  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;c.cheer=last;});
   if(snap)moveChars(0);
 }
 /* lounge habits, shown only while an agent waits in the lounge */
@@ -1388,16 +1396,22 @@ function drawChar(c,now){
   const shirt=c.id===&#x27;human&#x27;?PAL.adam:c.id===&#x27;stakeholder&#x27;?&#x27;#5d6b7d&#x27;:PAL[c.id];
   const walk=c.path.length&gt;0,st=walk&amp;&amp;!reduce?Math.floor(now/130)%2:0,sit=c.seat&amp;&amp;!walk,by=sit?3:0;
   cx.fillStyle=&#x27;rgba(0,0,0,.28)&#x27;;cx.fillRect(x-4,y-1,9,2);
+  /* celebrating at the end: both arms up, bouncing in the chair (or on the spot), each at their own beat */
+  const cheer=c.cheer&amp;&amp;!walk,jy=cheer&amp;&amp;!reduce?-Math.round(Math.abs(Math.sin(now/170+c.x*1.7+c.y))*(sit?2:4)):0;
+  cx.save();cx.translate(0,jy);
   if(!sit){cx.fillStyle=&#x27;#263246&#x27;;cx.fillRect(x-3,y-5+st,2,5-st);cx.fillRect(x+1,y-4-st+1,2,4+st);}
   cx.fillStyle=shirt;cx.fillRect(x-4,y-12+by,8,7);
-  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);
+  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);
+  if(cheer){cx.fillRect(x-6,y-18+by,1,7);cx.fillRect(x+5,y-18+by,1,7);cx.fillStyle=L.s;cx.fillRect(x-6,y-20+by,1,2);cx.fillRect(x+5,y-20+by,1,2);}
+  else{cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);}
   cx.fillStyle=L.s;cx.fillRect(x-3,y-18+by,6,6);
   cx.fillStyle=L.h;
   if(sit){cx.fillRect(x-3,y-19+by,6,6);}  /* seated at a desk: we see the back of the head */
   else{cx.fillRect(x-3,y-19+by,6,3);cx.fillStyle=&#x27;#16181d&#x27;;cx.fillRect(x-2,y-15+by,1,1);cx.fillRect(x+1,y-15+by,1,1);cx.fillStyle=L.h;}
   if(L.l){cx.fillRect(x-4,y-18+by,1,7);cx.fillRect(x+3,y-18+by,1,7);}
-  if(inLounge(c))loungeAct(c,x,y,by,now);
-  c.sx=x;c.sy=y-21+by;
+  if(inLounge(c)&amp;&amp;!c.cheer)loungeAct(c,x,y,by,now);
+  cx.restore();
+  c.sx=x;c.sy=y-21+by+jy;
 }
 function drawOffice(now,dt){
   const D=PAL.dark;
@@ -1442,6 +1456,7 @@ function buildOffice(){
   const fb=mk(&#x27;wbtn&#x27;,&#x27;Files&lt;b class=&quot;wcount&quot;&gt;0&lt;/b&gt;&#x27;,WL,&#x27;button&#x27;);fb.dataset.open=&#x27;files&#x27;;fb.setAttribute(&#x27;aria-label&#x27;,&#x27;Files cabinet: every file so far&#x27;);place(fb,iso(CAB[0]+.85,CAB[1]+CAB[3],12));fb.style.transform=&#x27;translate(-15%,-50%)&#x27;;
   Object.keys(CHARS).forEach(id=&gt;{OV[id]={name:mk(&#x27;wname&#x27;,esc(WHOS[id])),say:mk(&#x27;wsay&#x27;,&#x27;&#x27;),icon:mk(&#x27;wicon&#x27;,&#x27;&#x27;)};Object.values(OV[id]).forEach(x=&gt;x.style.display=&#x27;none&#x27;);OV[id].name.style.setProperty(&#x27;--c&#x27;,colv(id));OV[id].say.style.setProperty(&#x27;--c&#x27;,colv(id));});
   OV.parcel=mk(&#x27;wparcel&#x27;,&#x27;&#x27;);
+  OV.stages=mk(&#x27;wstages&#x27;,[1,2,3,4,5].map(n=&gt;`&lt;div data-s=&quot;${n}&quot;&gt;&lt;i&gt;&lt;/i&gt;Stage ${n}: ${STAGE_SHORT[n]}&lt;/div&gt;`).join(&#x27;&#x27;));OV.done=new Set();
 }
 function officeOverlay(now){
   Object.values(CHARS).forEach(c=&gt;{const o=OV[c.id];if(!o)return;
@@ -1461,6 +1476,10 @@ function officeOverlay(now){
     OV.parcel.style.transform=`translate(${px&gt;WW*.68?-88:px&lt;WW*.32?-12:-50}%,-100%)`;fit(OV.parcel);}
   else OV.parcel.style.display=&#x27;none&#x27;;
   fit(WL.querySelector(&#x27;.wbtn&#x27;));
+  /* stage checklist: a stage is ticked once the Human approves it; a new tick pops while the run plays */
+  const done=new Set(E.slice(0,idx+1).filter(x=&gt;x.gate).map(x=&gt;x.gate));
+  if([...done].join()!==[...OV.done].join()){OV.stages.querySelectorAll(&#x27;div&#x27;).forEach(d=&gt;{const n=+d.dataset.s,on=done.has(n);
+    d.classList.toggle(&#x27;ok&#x27;,on);d.querySelector(&#x27;i&#x27;).textContent=on?&#x27;✓&#x27;:&#x27;&#x27;;d.classList.toggle(&#x27;pop&#x27;,on&amp;&amp;!OV.done.has(n)&amp;&amp;playing&amp;&amp;!reduce);});OV.done=done;}
 }
 
 /* ================= chat window ================= */
@@ -1525,7 +1544,8 @@ function afterRender(i,animate){
   fileCount(i);
   if(animate&amp;&amp;firedFor!==i){firedFor=i;later(()=&gt;{if(idx===i)fileFly(i);},700/speed,&#x27;fx&#x27;);}
   if(!animate)firedFor=i;
-  if(animate&amp;&amp;i===E.length-1&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce){
+  /* the same celebration for every approved stage and for the end of the run */
+  if(animate&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce&amp;&amp;(i===E.length-1||E[i].gate)){
     const c=PAL.dark?[&#x27;#ffd27a&#x27;,&#x27;#4f9dff&#x27;,&#x27;#bcd9ff&#x27;,&#x27;#e5675a&#x27;,&#x27;#3fbf7f&#x27;]:[&#x27;#a86f00&#x27;,&#x27;#1f64c8&#x27;,&#x27;#6aa3ec&#x27;,&#x27;#c0392b&#x27;,&#x27;#1f8a55&#x27;];
     const p=iso(SEAT.ovy[0],SEAT.ovy[1],30);
     [0,500,1000].forEach(t=&gt;later(()=&gt;burst(p[0]+(Math.random()*40-20),p[1]-Math.random()*10,40,c),t/speed,&#x27;fx&#x27;));
@@ -2778,6 +2798,12 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
 .wlabel{transform:translate(-50%,-50%);font-size:10.5px;color:var(--text);background:color-mix(in srgb,var(--card) 80%,transparent);padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .wbtn{pointer-events:auto;transform:translate(-50%,-100%);min-height:44px;min-width:44px;padding:0 10px;font-size:12.5px;font-weight:700;border-radius:10px;background:var(--card);border:1.5px solid var(--accent);box-shadow:var(--shadow);white-space:nowrap}
 .wbtn b{display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:11px}
+.wstages{left:8px;top:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11px;line-height:1.55;color:var(--muted);z-index:2}
+.wstages div{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.wstages i{font-style:normal;flex:0 0 13px;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;line-height:1}
+.wstages .ok{color:var(--text)}.wstages .ok i{background:var(--good);border-color:var(--good);color:#0c121a}
+.wstages .pop i{animation:tickpop .7s ease-out}
+@keyframes tickpop{0%{transform:scale(.2)}55%{transform:scale(1.6)}100%{transform:scale(1)}}
 .fpop{pointer-events:auto;transform:translate(-50%,-50%);display:inline-flex;gap:5px;align-items:center;background:var(--card);color:var(--text);border:1.5px solid var(--accent);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:var(--shadow);z-index:6;min-height:30px;position:absolute}
 .fpop:hover,.fpop:focus-visible{text-decoration:underline;color:var(--accent)}
 .talk{fill:none;stroke:var(--accent);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55;animation:talkglow 1s ease-in-out infinite}
@@ -2789,6 +2815,7 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
   .wlabel{font-size:8px}
   .fpop{font-size:10.5px;padding:2px 6px;min-height:24px}
   .wbtn{font-size:11px}
+  .wstages{left:4px;top:4px;padding:3px 6px;font-size:8.5px;line-height:1.45}.wstages i{flex-basis:10px;width:10px;height:10px;font-size:7.5px}
 }
 /* chat window */
 .loghd,.chathd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -3240,11 +3267,12 @@ const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&#x27;&amp;&#
 const avatar=w=&gt;A[w]&amp;&amp;A[w].img?`&lt;img class=&quot;cav&quot; src=&quot;${A[w].img}&quot; alt=&quot;&quot; style=&quot;--c:${colv(w)}&quot;&gt;`:`&lt;span class=&quot;cav&quot; aria-hidden=&quot;true&quot; style=&quot;--c:${colv(w)}&quot;&gt;${w===&#x27;stakeholder&#x27;?esc(SHORT[0]):&#x27;H&#x27;}&lt;/span&gt;`;
 const LEG={
   circle:&#x27;&lt;span&gt;&lt;i class=&quot;lg mv&quot;&gt;&lt;/i&gt;Work moves between agents&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg hand&quot;&gt;&lt;/i&gt;Handover after approval&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg spoke&quot;&gt;&lt;/i&gt;Output being made&lt;/span&gt;&#x27;,
-  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&#x27;,
+  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&lt;span&gt;✓ Stage approved by Human&lt;/span&gt;&#x27;,
 };
 
 /* ---------- files: every output so far, grouped by stage ---------- */
 function stageOf(k){const e=E[k];if(e.a===&#x27;adam&#x27;)return 5;if(e.gate)return Math.min(5,e.gate);if(A[e.a].stage)return A[e.a].stage;return Math.min(5,1+E.slice(0,k).filter(x=&gt;x.gate).length);}
+const STAGE_SHORT={1:&#x27;Business Requirements&#x27;,2:&#x27;KPI Development&#x27;,3:&#x27;Data Visualisation&#x27;,4:&#x27;Dashboard&#x27;,5:&#x27;Review and Handover&#x27;};
 const SNAME={1:&#x27;Stage 1: Business Requirements (Gary)&#x27;,2:&#x27;Stage 2: KPI Development (Kewpie)&#x27;,3:&#x27;Stage 3: Data Visualisation (Viktor)&#x27;,4:&#x27;Stage 4: Dashboard (Jennifer)&#x27;,5:&#x27;Stage 5: Review and handover&#x27;};
 function filesUpTo(i){
   const out=E.slice(0,i+1).map((e,k)=&gt;({k,s:stageOf(k),a:e.a,o:e.o,f:e.f,d:e.d}));
@@ -3314,7 +3342,7 @@ const HSIDE=[5.6,12.7],DOOR=[8.2,13.6],CAB=[0.05,1.1,0.8,2.6,34];
 const SITS=new Set([...Object.values(SEAT),...MEET,LOUNGE[4]]);
 const LOOK={ovy:{h:&#x27;#2b2118&#x27;,s:&#x27;#e0b48f&#x27;},gary:{h:&#x27;#6b4a2b&#x27;,s:&#x27;#f0c9a5&#x27;},kewpie:{h:&#x27;#1b1b22&#x27;,s:&#x27;#d9a47a&#x27;,l:1},viktor:{h:&#x27;#d8c27a&#x27;,s:&#x27;#f2d0b0&#x27;},
   jennifer:{h:&#x27;#a4432a&#x27;,s:&#x27;#f1c7a8&#x27;,l:1},human:{h:&#x27;#3a2a1c&#x27;,s:&#x27;#c98d62&#x27;},stakeholder:{h:&#x27;#8d8d8d&#x27;,s:&#x27;#e7bf9b&#x27;}};
-const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null};});
+const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null,cheer:false};});
 let drawer={n:0,until:0},parcel=null;
 function route(a,b){
   if(Math.abs(a[0]-b[0])&lt;.05||Math.abs(a[1]-b[1])&lt;.05)return [b];
@@ -3343,7 +3371,7 @@ function officeState(i,ph,snap){
   [&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach((a,k)=&gt;{T[a]=a===&#x27;ovy&#x27;?SEAT.ovy:LOUNGE[k];});
   T.human=SEAT.human;T.stakeholder=null;
   const talkers=new Set();(e.chat||[]).forEach(m=&gt;{if(m.from===&#x27;stakeholder&#x27;)talkers.add(m.to);if(m.to===&#x27;stakeholder&#x27;)talkers.add(m.from);});
-  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach(a=&gt;T[a]=SEAT[a]);IC.ovy=&#x27;✓ Done&#x27;;}
+  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;].forEach(a=&gt;T[a]=SEAT[a]);if(E.some(x=&gt;x.a===&#x27;adam&#x27;))T.stakeholder=HSIDE;IC.ovy=&#x27;✓ Done&#x27;;}  /* the end: everyone at their desk, celebrating */
   else if(e.a===&#x27;adam&#x27;){T.stakeholder=MEET[4];T.ovy=MEET[0];T.human=MEET[1];}
   else{T[e.a]=SEAT[e.a];TY[e.a]=1;}
   if(!last&amp;&amp;talkers.size){T.stakeholder=MEET[4];let k=0;talkers.forEach(a=&gt;{if(a in T&amp;&amp;a!==&#x27;stakeholder&#x27;){T[a]=MEET[k++%4];TY[a]=0;}});}
@@ -3352,7 +3380,7 @@ function officeState(i,ph,snap){
   if(!last&amp;&amp;e.hand&amp;&amp;ph&gt;=.45){const [f,t]=e.hand;
     if(t===&#x27;adam&#x27;){T[f]=HSIDE;TY[f]=0;parcel=[f,&#x27;human&#x27;,e.hand[2]];}
     else{T[f]=MEET[2];T[t]=MEET[3];TY[f]=TY[t]=0;parcel=[f,t,e.hand[2]];}}
-  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;});
+  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;c.cheer=last;});
   if(snap)moveChars(0);
 }
 /* lounge habits, shown only while an agent waits in the lounge */
@@ -3392,16 +3420,22 @@ function drawChar(c,now){
   const shirt=c.id===&#x27;human&#x27;?PAL.adam:c.id===&#x27;stakeholder&#x27;?&#x27;#5d6b7d&#x27;:PAL[c.id];
   const walk=c.path.length&gt;0,st=walk&amp;&amp;!reduce?Math.floor(now/130)%2:0,sit=c.seat&amp;&amp;!walk,by=sit?3:0;
   cx.fillStyle=&#x27;rgba(0,0,0,.28)&#x27;;cx.fillRect(x-4,y-1,9,2);
+  /* celebrating at the end: both arms up, bouncing in the chair (or on the spot), each at their own beat */
+  const cheer=c.cheer&amp;&amp;!walk,jy=cheer&amp;&amp;!reduce?-Math.round(Math.abs(Math.sin(now/170+c.x*1.7+c.y))*(sit?2:4)):0;
+  cx.save();cx.translate(0,jy);
   if(!sit){cx.fillStyle=&#x27;#263246&#x27;;cx.fillRect(x-3,y-5+st,2,5-st);cx.fillRect(x+1,y-4-st+1,2,4+st);}
   cx.fillStyle=shirt;cx.fillRect(x-4,y-12+by,8,7);
-  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);
+  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);
+  if(cheer){cx.fillRect(x-6,y-18+by,1,7);cx.fillRect(x+5,y-18+by,1,7);cx.fillStyle=L.s;cx.fillRect(x-6,y-20+by,1,2);cx.fillRect(x+5,y-20+by,1,2);}
+  else{cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);}
   cx.fillStyle=L.s;cx.fillRect(x-3,y-18+by,6,6);
   cx.fillStyle=L.h;
   if(sit){cx.fillRect(x-3,y-19+by,6,6);}  /* seated at a desk: we see the back of the head */
   else{cx.fillRect(x-3,y-19+by,6,3);cx.fillStyle=&#x27;#16181d&#x27;;cx.fillRect(x-2,y-15+by,1,1);cx.fillRect(x+1,y-15+by,1,1);cx.fillStyle=L.h;}
   if(L.l){cx.fillRect(x-4,y-18+by,1,7);cx.fillRect(x+3,y-18+by,1,7);}
-  if(inLounge(c))loungeAct(c,x,y,by,now);
-  c.sx=x;c.sy=y-21+by;
+  if(inLounge(c)&amp;&amp;!c.cheer)loungeAct(c,x,y,by,now);
+  cx.restore();
+  c.sx=x;c.sy=y-21+by+jy;
 }
 function drawOffice(now,dt){
   const D=PAL.dark;
@@ -3446,6 +3480,7 @@ function buildOffice(){
   const fb=mk(&#x27;wbtn&#x27;,&#x27;Files&lt;b class=&quot;wcount&quot;&gt;0&lt;/b&gt;&#x27;,WL,&#x27;button&#x27;);fb.dataset.open=&#x27;files&#x27;;fb.setAttribute(&#x27;aria-label&#x27;,&#x27;Files cabinet: every file so far&#x27;);place(fb,iso(CAB[0]+.85,CAB[1]+CAB[3],12));fb.style.transform=&#x27;translate(-15%,-50%)&#x27;;
   Object.keys(CHARS).forEach(id=&gt;{OV[id]={name:mk(&#x27;wname&#x27;,esc(WHOS[id])),say:mk(&#x27;wsay&#x27;,&#x27;&#x27;),icon:mk(&#x27;wicon&#x27;,&#x27;&#x27;)};Object.values(OV[id]).forEach(x=&gt;x.style.display=&#x27;none&#x27;);OV[id].name.style.setProperty(&#x27;--c&#x27;,colv(id));OV[id].say.style.setProperty(&#x27;--c&#x27;,colv(id));});
   OV.parcel=mk(&#x27;wparcel&#x27;,&#x27;&#x27;);
+  OV.stages=mk(&#x27;wstages&#x27;,[1,2,3,4,5].map(n=&gt;`&lt;div data-s=&quot;${n}&quot;&gt;&lt;i&gt;&lt;/i&gt;Stage ${n}: ${STAGE_SHORT[n]}&lt;/div&gt;`).join(&#x27;&#x27;));OV.done=new Set();
 }
 function officeOverlay(now){
   Object.values(CHARS).forEach(c=&gt;{const o=OV[c.id];if(!o)return;
@@ -3465,6 +3500,10 @@ function officeOverlay(now){
     OV.parcel.style.transform=`translate(${px&gt;WW*.68?-88:px&lt;WW*.32?-12:-50}%,-100%)`;fit(OV.parcel);}
   else OV.parcel.style.display=&#x27;none&#x27;;
   fit(WL.querySelector(&#x27;.wbtn&#x27;));
+  /* stage checklist: a stage is ticked once the Human approves it; a new tick pops while the run plays */
+  const done=new Set(E.slice(0,idx+1).filter(x=&gt;x.gate).map(x=&gt;x.gate));
+  if([...done].join()!==[...OV.done].join()){OV.stages.querySelectorAll(&#x27;div&#x27;).forEach(d=&gt;{const n=+d.dataset.s,on=done.has(n);
+    d.classList.toggle(&#x27;ok&#x27;,on);d.querySelector(&#x27;i&#x27;).textContent=on?&#x27;✓&#x27;:&#x27;&#x27;;d.classList.toggle(&#x27;pop&#x27;,on&amp;&amp;!OV.done.has(n)&amp;&amp;playing&amp;&amp;!reduce);});OV.done=done;}
 }
 
 /* ================= chat window ================= */
@@ -3529,7 +3568,8 @@ function afterRender(i,animate){
   fileCount(i);
   if(animate&amp;&amp;firedFor!==i){firedFor=i;later(()=&gt;{if(idx===i)fileFly(i);},700/speed,&#x27;fx&#x27;);}
   if(!animate)firedFor=i;
-  if(animate&amp;&amp;i===E.length-1&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce){
+  /* the same celebration for every approved stage and for the end of the run */
+  if(animate&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce&amp;&amp;(i===E.length-1||E[i].gate)){
     const c=PAL.dark?[&#x27;#ffd27a&#x27;,&#x27;#4f9dff&#x27;,&#x27;#bcd9ff&#x27;,&#x27;#e5675a&#x27;,&#x27;#3fbf7f&#x27;]:[&#x27;#a86f00&#x27;,&#x27;#1f64c8&#x27;,&#x27;#6aa3ec&#x27;,&#x27;#c0392b&#x27;,&#x27;#1f8a55&#x27;];
     const p=iso(SEAT.ovy[0],SEAT.ovy[1],30);
     [0,500,1000].forEach(t=&gt;later(()=&gt;burst(p[0]+(Math.random()*40-20),p[1]-Math.random()*10,40,c),t/speed,&#x27;fx&#x27;));
@@ -4004,6 +4044,12 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
 .wlabel{transform:translate(-50%,-50%);font-size:10.5px;color:var(--text);background:color-mix(in srgb,var(--card) 80%,transparent);padding:1px 6px;border-radius:5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .wbtn{pointer-events:auto;transform:translate(-50%,-100%);min-height:44px;min-width:44px;padding:0 10px;font-size:12.5px;font-weight:700;border-radius:10px;background:var(--card);border:1.5px solid var(--accent);box-shadow:var(--shadow);white-space:nowrap}
 .wbtn b{display:inline-block;min-width:20px;margin-left:4px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:11px}
+.wstages{left:8px;top:8px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11px;line-height:1.55;color:var(--muted);z-index:2}
+.wstages div{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.wstages i{font-style:normal;flex:0 0 13px;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;line-height:1}
+.wstages .ok{color:var(--text)}.wstages .ok i{background:var(--good);border-color:var(--good);color:#0c121a}
+.wstages .pop i{animation:tickpop .7s ease-out}
+@keyframes tickpop{0%{transform:scale(.2)}55%{transform:scale(1.6)}100%{transform:scale(1)}}
 .fpop{pointer-events:auto;transform:translate(-50%,-50%);display:inline-flex;gap:5px;align-items:center;background:var(--card);color:var(--text);border:1.5px solid var(--accent);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none;box-shadow:var(--shadow);z-index:6;min-height:30px;position:absolute}
 .fpop:hover,.fpop:focus-visible{text-decoration:underline;color:var(--accent)}
 .talk{fill:none;stroke:var(--accent);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.55;animation:talkglow 1s ease-in-out infinite}
@@ -4015,6 +4061,7 @@ body:not(.v-circle) .below .hd{display:flex;gap:12px;align-items:center;margin-b
   .wlabel{font-size:8px}
   .fpop{font-size:10.5px;padding:2px 6px;min-height:24px}
   .wbtn{font-size:11px}
+  .wstages{left:4px;top:4px;padding:3px 6px;font-size:8.5px;line-height:1.45}.wstages i{flex-basis:10px;width:10px;height:10px;font-size:7.5px}
 }
 /* chat window */
 .loghd,.chathd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -4454,11 +4501,12 @@ const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&#x27;&amp;&#
 const avatar=w=&gt;A[w]&amp;&amp;A[w].img?`&lt;img class=&quot;cav&quot; src=&quot;${A[w].img}&quot; alt=&quot;&quot; style=&quot;--c:${colv(w)}&quot;&gt;`:`&lt;span class=&quot;cav&quot; aria-hidden=&quot;true&quot; style=&quot;--c:${colv(w)}&quot;&gt;${w===&#x27;stakeholder&#x27;?esc(SHORT[0]):&#x27;H&#x27;}&lt;/span&gt;`;
 const LEG={
   circle:&#x27;&lt;span&gt;&lt;i class=&quot;lg mv&quot;&gt;&lt;/i&gt;Work moves between agents&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg hand&quot;&gt;&lt;/i&gt;Handover after approval&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;lg spoke&quot;&gt;&lt;/i&gt;Output being made&lt;/span&gt;&#x27;,
-  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&#x27;,
+  office:&#x27;&lt;span&gt;At a desk: working&lt;/span&gt;&lt;span&gt;? Ovy waiting for Human\&#x27;s approval&lt;/span&gt;&lt;span&gt;Meeting room: interviews and handovers&lt;/span&gt;&lt;span&gt;Lounge: not working right now&lt;/span&gt;&lt;span&gt;Every output is filed in the Files cabinet&lt;/span&gt;&lt;span&gt;✓ Stage approved by Human&lt;/span&gt;&#x27;,
 };
 
 /* ---------- files: every output so far, grouped by stage ---------- */
 function stageOf(k){const e=E[k];if(e.a===&#x27;adam&#x27;)return 5;if(e.gate)return Math.min(5,e.gate);if(A[e.a].stage)return A[e.a].stage;return Math.min(5,1+E.slice(0,k).filter(x=&gt;x.gate).length);}
+const STAGE_SHORT={1:&#x27;Business Requirements&#x27;,2:&#x27;KPI Development&#x27;,3:&#x27;Data Visualisation&#x27;,4:&#x27;Dashboard&#x27;,5:&#x27;Review and Handover&#x27;};
 const SNAME={1:&#x27;Stage 1: Business Requirements (Gary)&#x27;,2:&#x27;Stage 2: KPI Development (Kewpie)&#x27;,3:&#x27;Stage 3: Data Visualisation (Viktor)&#x27;,4:&#x27;Stage 4: Dashboard (Jennifer)&#x27;,5:&#x27;Stage 5: Review and handover&#x27;};
 function filesUpTo(i){
   const out=E.slice(0,i+1).map((e,k)=&gt;({k,s:stageOf(k),a:e.a,o:e.o,f:e.f,d:e.d}));
@@ -4528,7 +4576,7 @@ const HSIDE=[5.6,12.7],DOOR=[8.2,13.6],CAB=[0.05,1.1,0.8,2.6,34];
 const SITS=new Set([...Object.values(SEAT),...MEET,LOUNGE[4]]);
 const LOOK={ovy:{h:&#x27;#2b2118&#x27;,s:&#x27;#e0b48f&#x27;},gary:{h:&#x27;#6b4a2b&#x27;,s:&#x27;#f0c9a5&#x27;},kewpie:{h:&#x27;#1b1b22&#x27;,s:&#x27;#d9a47a&#x27;,l:1},viktor:{h:&#x27;#d8c27a&#x27;,s:&#x27;#f2d0b0&#x27;},
   jennifer:{h:&#x27;#a4432a&#x27;,s:&#x27;#f1c7a8&#x27;,l:1},human:{h:&#x27;#3a2a1c&#x27;,s:&#x27;#c98d62&#x27;},stakeholder:{h:&#x27;#8d8d8d&#x27;,s:&#x27;#e7bf9b&#x27;}};
-const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null};});
+const CHARS={};[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;,&#x27;stakeholder&#x27;].forEach(id=&gt;{CHARS[id]={id,x:0,y:0,path:[],to:null,seat:false,type:false,vis:false,say:null,icon:null,cheer:false};});
 let drawer={n:0,until:0},parcel=null;
 function route(a,b){
   if(Math.abs(a[0]-b[0])&lt;.05||Math.abs(a[1]-b[1])&lt;.05)return [b];
@@ -4557,7 +4605,7 @@ function officeState(i,ph,snap){
   [&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach((a,k)=&gt;{T[a]=a===&#x27;ovy&#x27;?SEAT.ovy:LOUNGE[k];});
   T.human=SEAT.human;T.stakeholder=null;
   const talkers=new Set();(e.chat||[]).forEach(m=&gt;{if(m.from===&#x27;stakeholder&#x27;)talkers.add(m.to);if(m.to===&#x27;stakeholder&#x27;)talkers.add(m.from);});
-  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;].forEach(a=&gt;T[a]=SEAT[a]);IC.ovy=&#x27;✓ Done&#x27;;}
+  if(last){[&#x27;ovy&#x27;,&#x27;gary&#x27;,&#x27;kewpie&#x27;,&#x27;viktor&#x27;,&#x27;jennifer&#x27;,&#x27;human&#x27;].forEach(a=&gt;T[a]=SEAT[a]);if(E.some(x=&gt;x.a===&#x27;adam&#x27;))T.stakeholder=HSIDE;IC.ovy=&#x27;✓ Done&#x27;;}  /* the end: everyone at their desk, celebrating */
   else if(e.a===&#x27;adam&#x27;){T.stakeholder=MEET[4];T.ovy=MEET[0];T.human=MEET[1];}
   else{T[e.a]=SEAT[e.a];TY[e.a]=1;}
   if(!last&amp;&amp;talkers.size){T.stakeholder=MEET[4];let k=0;talkers.forEach(a=&gt;{if(a in T&amp;&amp;a!==&#x27;stakeholder&#x27;){T[a]=MEET[k++%4];TY[a]=0;}});}
@@ -4566,7 +4614,7 @@ function officeState(i,ph,snap){
   if(!last&amp;&amp;e.hand&amp;&amp;ph&gt;=.45){const [f,t]=e.hand;
     if(t===&#x27;adam&#x27;){T[f]=HSIDE;TY[f]=0;parcel=[f,&#x27;human&#x27;,e.hand[2]];}
     else{T[f]=MEET[2];T[t]=MEET[3];TY[f]=TY[t]=0;parcel=[f,t,e.hand[2]];}}
-  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;});
+  Object.keys(CHARS).forEach(id=&gt;{const c=CHARS[id];goTo(c,T[id],snap);c.type=!!TY[id];c.icon=IC[id]||null;c.cheer=last;});
   if(snap)moveChars(0);
 }
 /* lounge habits, shown only while an agent waits in the lounge */
@@ -4606,16 +4654,22 @@ function drawChar(c,now){
   const shirt=c.id===&#x27;human&#x27;?PAL.adam:c.id===&#x27;stakeholder&#x27;?&#x27;#5d6b7d&#x27;:PAL[c.id];
   const walk=c.path.length&gt;0,st=walk&amp;&amp;!reduce?Math.floor(now/130)%2:0,sit=c.seat&amp;&amp;!walk,by=sit?3:0;
   cx.fillStyle=&#x27;rgba(0,0,0,.28)&#x27;;cx.fillRect(x-4,y-1,9,2);
+  /* celebrating at the end: both arms up, bouncing in the chair (or on the spot), each at their own beat */
+  const cheer=c.cheer&amp;&amp;!walk,jy=cheer&amp;&amp;!reduce?-Math.round(Math.abs(Math.sin(now/170+c.x*1.7+c.y))*(sit?2:4)):0;
+  cx.save();cx.translate(0,jy);
   if(!sit){cx.fillStyle=&#x27;#263246&#x27;;cx.fillRect(x-3,y-5+st,2,5-st);cx.fillRect(x+1,y-4-st+1,2,4+st);}
   cx.fillStyle=shirt;cx.fillRect(x-4,y-12+by,8,7);
-  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);
+  const bob=c.type&amp;&amp;sit&amp;&amp;!reduce?Math.floor(now/110)%2:0;cx.fillStyle=dk(shirt,.25);
+  if(cheer){cx.fillRect(x-6,y-18+by,1,7);cx.fillRect(x+5,y-18+by,1,7);cx.fillStyle=L.s;cx.fillRect(x-6,y-20+by,1,2);cx.fillRect(x+5,y-20+by,1,2);}
+  else{cx.fillRect(x-5,y-11+by+bob,1,5);cx.fillRect(x+4,y-11+by+(c.type&amp;&amp;sit?1-bob:0),1,5);}
   cx.fillStyle=L.s;cx.fillRect(x-3,y-18+by,6,6);
   cx.fillStyle=L.h;
   if(sit){cx.fillRect(x-3,y-19+by,6,6);}  /* seated at a desk: we see the back of the head */
   else{cx.fillRect(x-3,y-19+by,6,3);cx.fillStyle=&#x27;#16181d&#x27;;cx.fillRect(x-2,y-15+by,1,1);cx.fillRect(x+1,y-15+by,1,1);cx.fillStyle=L.h;}
   if(L.l){cx.fillRect(x-4,y-18+by,1,7);cx.fillRect(x+3,y-18+by,1,7);}
-  if(inLounge(c))loungeAct(c,x,y,by,now);
-  c.sx=x;c.sy=y-21+by;
+  if(inLounge(c)&amp;&amp;!c.cheer)loungeAct(c,x,y,by,now);
+  cx.restore();
+  c.sx=x;c.sy=y-21+by+jy;
 }
 function drawOffice(now,dt){
   const D=PAL.dark;
@@ -4660,6 +4714,7 @@ function buildOffice(){
   const fb=mk(&#x27;wbtn&#x27;,&#x27;Files&lt;b class=&quot;wcount&quot;&gt;0&lt;/b&gt;&#x27;,WL,&#x27;button&#x27;);fb.dataset.open=&#x27;files&#x27;;fb.setAttribute(&#x27;aria-label&#x27;,&#x27;Files cabinet: every file so far&#x27;);place(fb,iso(CAB[0]+.85,CAB[1]+CAB[3],12));fb.style.transform=&#x27;translate(-15%,-50%)&#x27;;
   Object.keys(CHARS).forEach(id=&gt;{OV[id]={name:mk(&#x27;wname&#x27;,esc(WHOS[id])),say:mk(&#x27;wsay&#x27;,&#x27;&#x27;),icon:mk(&#x27;wicon&#x27;,&#x27;&#x27;)};Object.values(OV[id]).forEach(x=&gt;x.style.display=&#x27;none&#x27;);OV[id].name.style.setProperty(&#x27;--c&#x27;,colv(id));OV[id].say.style.setProperty(&#x27;--c&#x27;,colv(id));});
   OV.parcel=mk(&#x27;wparcel&#x27;,&#x27;&#x27;);
+  OV.stages=mk(&#x27;wstages&#x27;,[1,2,3,4,5].map(n=&gt;`&lt;div data-s=&quot;${n}&quot;&gt;&lt;i&gt;&lt;/i&gt;Stage ${n}: ${STAGE_SHORT[n]}&lt;/div&gt;`).join(&#x27;&#x27;));OV.done=new Set();
 }
 function officeOverlay(now){
   Object.values(CHARS).forEach(c=&gt;{const o=OV[c.id];if(!o)return;
@@ -4679,6 +4734,10 @@ function officeOverlay(now){
     OV.parcel.style.transform=`translate(${px&gt;WW*.68?-88:px&lt;WW*.32?-12:-50}%,-100%)`;fit(OV.parcel);}
   else OV.parcel.style.display=&#x27;none&#x27;;
   fit(WL.querySelector(&#x27;.wbtn&#x27;));
+  /* stage checklist: a stage is ticked once the Human approves it; a new tick pops while the run plays */
+  const done=new Set(E.slice(0,idx+1).filter(x=&gt;x.gate).map(x=&gt;x.gate));
+  if([...done].join()!==[...OV.done].join()){OV.stages.querySelectorAll(&#x27;div&#x27;).forEach(d=&gt;{const n=+d.dataset.s,on=done.has(n);
+    d.classList.toggle(&#x27;ok&#x27;,on);d.querySelector(&#x27;i&#x27;).textContent=on?&#x27;✓&#x27;:&#x27;&#x27;;d.classList.toggle(&#x27;pop&#x27;,on&amp;&amp;!OV.done.has(n)&amp;&amp;playing&amp;&amp;!reduce);});OV.done=done;}
 }
 
 /* ================= chat window ================= */
@@ -4743,7 +4802,8 @@ function afterRender(i,animate){
   fileCount(i);
   if(animate&amp;&amp;firedFor!==i){firedFor=i;later(()=&gt;{if(idx===i)fileFly(i);},700/speed,&#x27;fx&#x27;);}
   if(!animate)firedFor=i;
-  if(animate&amp;&amp;i===E.length-1&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce){
+  /* the same celebration for every approved stage and for the end of the run */
+  if(animate&amp;&amp;VIEW!==&#x27;circle&#x27;&amp;&amp;!reduce&amp;&amp;(i===E.length-1||E[i].gate)){
     const c=PAL.dark?[&#x27;#ffd27a&#x27;,&#x27;#4f9dff&#x27;,&#x27;#bcd9ff&#x27;,&#x27;#e5675a&#x27;,&#x27;#3fbf7f&#x27;]:[&#x27;#a86f00&#x27;,&#x27;#1f64c8&#x27;,&#x27;#6aa3ec&#x27;,&#x27;#c0392b&#x27;,&#x27;#1f8a55&#x27;];
     const p=iso(SEAT.ovy[0],SEAT.ovy[1],30);
     [0,500,1000].forEach(t=&gt;later(()=&gt;burst(p[0]+(Math.random()*40-20),p[1]-Math.random()*10,40,c),t/speed,&#x27;fx&#x27;));
