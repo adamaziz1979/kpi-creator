@@ -89,9 +89,18 @@ main{padding:14px 0 40px}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:500;padding:2px 8px;border-radius:6px;border:1px solid var(--line);border-left:4px solid var(--sc);color:var(--fg);white-space:nowrap;width:max-content}
 .st .ic{color:var(--sc);font-weight:600}
 .st[data-s="ok"]{--sc:var(--s-ok)}.st[data-s="warn"]{--sc:var(--s-warn)}.st[data-s="bad"]{--sc:var(--s-bad)}.st[data-s="none"]{--sc:var(--muted)}
+/* C2. Roomier KPI cards (3-Dec-26): separate cards with space around them, sparkline kept inside, detail lines wrap, dates kept whole */
+.brief{border:0;overflow:visible}.brief>.eyebrow{border:0;background:none;padding:0 2px 12px}
+.stats{gap:16px;background:none}
+.stat{border:1px solid var(--line);border-radius:12px;padding:22px;row-gap:6px}
+.stat .ln{white-space:normal;line-height:1.6}.stat .ln .nw{white-space:nowrap}.stat .note{line-height:1.5;margin-top:4px}
+.tile-top{grid-template-columns:auto minmax(64px,1fr);gap:14px;margin:6px 0}
+.tile-top .v{font-size:clamp(1.6rem,2.2vw,2.1rem)}
+.spk{padding:0 6px 0 0}.spk .end{right:2px}
 @media (max-width:1100px){.stats{grid-template-columns:repeat(6,minmax(0,1fr))}.stat{grid-column:span 2}.stat:nth-child(-n+2){grid-column:span 3}}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat,.stat:nth-child(-n+2){grid-column:span 1}.stat{padding:8px 10px}
  .tile-top{grid-template-columns:minmax(0,1fr);gap:4px}.tile-top .v{font-size:1.6rem}.spark{height:28px}.stat .ln{white-space:normal}}
+@media (max-width:640px){.stats{gap:12px}.stat{padding:16px}.tile-top{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.front{display:flex;flex-direction:column;--fgap:32px}.front .standfirst{margin-top:0}.front .brief{order:2}.front .standfirst{order:3}.front .acts-wrap{order:4}.front .headline{order:1}}
 
 /* Articles: side-summary card (a third, left) and the chart */
@@ -866,5 +875,7 @@ applyMode();
 })();
 {const i=pages.findIndex(p=>'#'+p.id===location.hash);show(i>=0?i:0,false);if(broad)charts.forEach(el=>{if(el.offsetParent!==null){R[el.dataset.c](el);el.dataset.drawn=1}})}
 </script>
+<script>/* keep dates such as 30-Jun-27 on one line in the KPI cards */
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.stat .ln').forEach(l=>{if(!l.querySelector('.nw'))l.innerHTML=l.innerHTML.replace(/\d{2}-[A-Z][a-z]{2}-\d{2}/g,m=>'<span class="nw">'+m+'</span>')}),50));</script>
 </body>
 </html>
