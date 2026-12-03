@@ -101,6 +101,7 @@ main{padding:14px 0 40px}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat,.stat:nth-child(-n+2){grid-column:span 1}.stat{padding:8px 10px}
  .tile-top{grid-template-columns:minmax(0,1fr);gap:4px}.tile-top .v{font-size:1.6rem}.spark{height:28px}.stat .ln{white-space:normal}}
 @media (max-width:640px){.stats{gap:12px}.stat{padding:16px}.tile-top{grid-template-columns:minmax(0,1fr)}}
+.stat{grid-template-columns:minmax(0,1fr)}.stat>*{min-width:0}.stat .st{white-space:normal;max-width:100%}  /* long status chips wrap inside the card */
 @media (max-width:640px){.front{display:flex;flex-direction:column;--fgap:32px}.front .standfirst{margin-top:0}.front .brief{order:2}.front .standfirst{order:3}.front .acts-wrap{order:4}.front .headline{order:1}}
 
 /* Articles: side-summary card (a third, left) and the chart */
@@ -875,7 +876,10 @@ applyMode();
 })();
 {const i=pages.findIndex(p=>'#'+p.id===location.hash);show(i>=0?i:0,false);if(broad)charts.forEach(el=>{if(el.offsetParent!==null){R[el.dataset.c](el);el.dataset.drawn=1}})}
 </script>
-<script>/* keep dates such as 30-Jun-27 on one line in the KPI cards */
+<script>/* a number too wide to sit beside its sparkline steps its font down until both fit inside the card */
+function fitTiles(){document.querySelectorAll('.stat .tile-top').forEach(t=>{const v=t.querySelector('.v,.act b'),k=t.querySelector('.spk'),s=t.closest('.stat');if(!v||!k)return;v.style.fontSize='';const out=()=>k.getBoundingClientRect().right>s.getBoundingClientRect().right-8;const f0=parseFloat(getComputedStyle(v).fontSize);let f=f0;while(out()&&f>f0*.6){f--;v.style.fontSize=f+'px';}if(out())v.style.fontSize='';});}
+addEventListener('load',()=>setTimeout(fitTiles,80));addEventListener('resize',fitTiles);
+/* keep dates such as 30-Jun-27 on one line in the KPI cards */
 addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.stat .ln').forEach(l=>{if(!l.querySelector('.nw'))l.innerHTML=l.innerHTML.replace(/\d{2}-[A-Z][a-z]{2}-\d{2}/g,m=>'<span class="nw">'+m+'</span>')}),50));</script>
 </body>
 </html>

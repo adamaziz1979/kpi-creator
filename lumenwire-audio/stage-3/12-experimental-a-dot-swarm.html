@@ -249,6 +249,16 @@ body.broad #why .why3{column-gap:36px}
 @media (max-width:640px){body.broad #why .why3{gap:24px}}
 @media (min-width:1101px){body.broad #why .why3>.art+.art{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:36px}}
 @media print{.mast{position:static}.ctrls,.tabs{display:none}.page{display:grid!important;break-before:page}.page#front{break-before:auto}details.sec{break-inside:avoid}details.sec .body{display:grid!important}#tip{display:none}}
+/* C2. Roomier KPI cards (3-Dec-26): separate cards with space around them, sparkline kept inside, detail lines wrap, dates kept whole */
+.brief{border:0;overflow:visible}.brief>.eyebrow{border:0;background:none;padding:0 2px 12px}
+.stats{gap:16px;background:none;border:0;border-radius:0;overflow:visible}
+.stat{border:1px solid var(--line);border-radius:12px;padding:22px;row-gap:6px}
+.stat .ln{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.6}.stat .ln .nw{white-space:nowrap}.stat .note{line-height:1.5;margin-top:4px}
+.stat .tile-top,.tile-top{grid-template-columns:auto minmax(64px,1fr);gap:14px;margin:6px 0}
+.tile-top .v,.stat .act b{font-size:clamp(1.6rem,2.2vw,2.1rem)}
+.spk{padding:0 6px 0 0}.spk .end{right:2px}
+@media (max-width:640px){.stats{gap:12px}.stat{padding:16px}.stat .tile-top,.tile-top{grid-template-columns:minmax(0,1fr)}}
+.stat{grid-template-columns:minmax(0,1fr)}.stat>*{min-width:0}.stat .st{white-space:normal;max-width:100%}  /* long status chips wrap inside the card */
 </style>
 </head>
 <body class="">
@@ -791,5 +801,10 @@ document.addEventListener('focusout',hideTip);
 applyMode();
 {const i=pages.findIndex(p=>'#'+p.id===location.hash);show(i>=0?i:0,false);if(broad)charts.forEach(el=>{if(el.offsetParent!==null){R[el.dataset.c](el);el.dataset.drawn=1}})}
 </script>
+<script>/* a number too wide to sit beside its sparkline steps its font down until both fit inside the card */
+function fitTiles(){document.querySelectorAll('.stat .tile-top').forEach(t=>{const v=t.querySelector('.v,.act b'),k=t.querySelector('.spk'),s=t.closest('.stat');if(!v||!k)return;v.style.fontSize='';const out=()=>k.getBoundingClientRect().right>s.getBoundingClientRect().right-8;const f0=parseFloat(getComputedStyle(v).fontSize);let f=f0;while(out()&&f>f0*.6){f--;v.style.fontSize=f+'px';}if(out())v.style.fontSize='';});}
+addEventListener('load',()=>setTimeout(fitTiles,80));addEventListener('resize',fitTiles);
+/* keep dates such as 30-Jun-27 on one line in the KPI cards */
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.stat .ln').forEach(l=>{if(!l.querySelector('.nw'))l.innerHTML=l.innerHTML.replace(/\d{2}-[A-Z][a-z]{2}-\d{2}/g,m=>'<span class="nw">'+m+'</span>')}),50));</script>
 </body>
 </html>
